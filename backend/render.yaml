@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: experiment8-backend
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGODB_URI
+        scope: run
+        value: mongodb+srv://<username>:<password>@cluster.mongodb.net/experiment8_db?retryWrites=true&w=majority
+      - key: JWT_SECRET
+        scope: run
+        value: your_jwt_secret_here_change_in_production
+      - key: PORT
+        scope: run
+        value: 5000
